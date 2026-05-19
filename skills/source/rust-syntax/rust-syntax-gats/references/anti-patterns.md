@@ -305,7 +305,7 @@ ALWAYS commit to a single iterator trait per type. NEVER assume std combinators 
 
 ## Cross-references
 
-- [[rust-syntax-traits]] — trait mechanics; sealed traits; orphan rule
-- [[rust-syntax-trait-objects]] — full E0038 dyn-compatibility rule list
-- [[rust-syntax-lifetimes]] — `'static`, `'_`, HRTB, elision
-- [[rust-errors-trait-bounds]] — E0276, E0309, E0277 root causes
+- [[rust-syntax-traits]], trait mechanics; sealed traits; orphan rule
+- [[rust-syntax-trait-objects]], full E0038 dyn-compatibility rule list
+- [[rust-syntax-lifetimes]], `'static`, `'_`, HRTB, elision
+- [[rust-errors-trait-bounds]], E0276, E0309, E0277 root causes

@@ -62,7 +62,7 @@ Rule : Match ergonomics inserts the most-restricting reference automatically. NE
 
 WARNING : Edition 2024 restricts certain `&`-pattern + binding-mode combinations to free up syntax for future features. The compiler error explains the migration.
 
-[Source: edition 2024 — match ergonomics][ed-mer]
+[Source: edition 2024, match ergonomics][ed-mer]
 
 [ed-mer]: https://doc.rust-lang.org/edition-guide/rust-2024/match-ergonomics.html
 

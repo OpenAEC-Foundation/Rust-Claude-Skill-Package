@@ -72,7 +72,7 @@ A type T has a "niche" when at least one bit pattern of `size_of::<T>()` bytes i
 | `Rc<T>`, `Arc<T>` | null pointer (Rc/Arc are pointers) | Same as `T` (pointer-sized) |
 | `NonNull<T>` | null pointer | Same as `T` (pointer-sized) |
 | `fn() -> T`, `unsafe fn(...)` etc. | null | Same as `T` (pointer-sized) |
-| `bool` | bit patterns other than 0 and 1 | Larger than `bool` only when `Option<bool>` happens to be 2 bytes due to padding — typically 1 byte |
+| `bool` | bit patterns other than 0 and 1 | Larger than `bool` only when `Option<bool>` happens to be 2 bytes due to padding, typically 1 byte |
 | `char` | code points >0x10FFFF and D800..DFFF | Same as `char` (4 bytes) for `Option<char>` |
 
 ### Niche layering
@@ -113,7 +113,7 @@ Edition 2024 (Rust 1.85+) : the fallback is `!` itself.
 | `let _ = panic!();` | `T = ()` (fallback) | `T = !` (fallback) |
 | `fn f<T: Default>()` called as `f()?` in a generic context | `T = ()` if not constrained | `T = !` -> compile error if `!` does not satisfy bounds (e.g. `Default`) |
 
-Migration : use explicit turbofish (`f::<()>()`) or annotate the local (`let _: () = ...;`). The `never_type_fallback_flowing_into_unsafe` lint is `deny` by default in 2024 — it catches the dangerous case where a `!` value crosses into `unsafe` code with assumed `()` semantics.
+Migration : use explicit turbofish (`f::<()>()`) or annotate the local (`let _: () = ...;`). The `never_type_fallback_flowing_into_unsafe` lint is `deny` by default in 2024, it catches the dangerous case where a `!` value crosses into `unsafe` code with assumed `()` semantics.
 
 Source : [edition-guide : never-type-fallback](https://doc.rust-lang.org/edition-guide/rust-2024/never-type-fallback.html).
 

@@ -268,7 +268,7 @@ Type-only GATs are simpler than lifetime GATs: no `where Self: 'a` requirement, 
 
 ## Cross-references
 
-- [[rust-syntax-traits]] — regular trait mechanics and associated types
-- [[rust-syntax-generics]] — generic parameters in functions and types
-- [[rust-syntax-lifetimes]] — lifetime flow, `'_`, elision rules, HRTB
-- [[rust-syntax-trait-objects]] — the E0038 dyn-compatibility rules, including the "no GAT" requirement
+- [[rust-syntax-traits]], regular trait mechanics and associated types
+- [[rust-syntax-generics]], generic parameters in functions and types
+- [[rust-syntax-lifetimes]], lifetime flow, `'_`, elision rules, HRTB
+- [[rust-syntax-trait-objects]], the E0038 dyn-compatibility rules, including the "no GAT" requirement

@@ -61,7 +61,7 @@ let Some(value) = optional else {
 use_value(value);
 ```
 
-NEVER write `else { /* maybe handle, maybe not */ }` — the compiler rejects it.
+NEVER write `else { /* maybe handle, maybe not */ }`, the compiler rejects it.
 
 ---
 
@@ -169,7 +169,7 @@ Fix : add `..`.
 let Config { host, port, .. } = config;
 ```
 
-ALWAYS use `..` when you intentionally ignore fields. Omitting it is never intentional — the compiler will tell you so.
+ALWAYS use `..` when you intentionally ignore fields. Omitting it is never intentional, the compiler will tell you so.
 
 ---
 

@@ -93,9 +93,9 @@ Rules :
 5. **`#[non_exhaustive]` enums** from external crates ALWAYS require a `_` arm. The compiler refuses to assume the enum is closed.
 6. **Empty types** (Rust 1.82+) : `Result<T, Infallible>` can omit the `Err` arm because `Infallible` has no constructors.
 
-ALWAYS write `_ => unreachable!("...")` instead of `_ => ()` when you believe the arm is impossible — this surfaces logic bugs at runtime instead of silently swallowing them.
+ALWAYS write `_ => unreachable!("...")` instead of `_ => ()` when you believe the arm is impossible, this surfaces logic bugs at runtime instead of silently swallowing them.
 
-[Source: Rust Book Ch 6.2 — The match Control Flow Construct][match] [Source: Rust Reference — match expressions][ref-match]
+[Source: Rust Book Ch 6.2, The match Control Flow Construct][match] [Source: Rust Reference, match expressions][ref-match]
 
 ---
 
@@ -119,7 +119,7 @@ Rules :
 2. `else` branch is optional. When present, the binding is NOT in scope inside `else` (the match failed, so it could not be bound).
 3. **Edition 2024 change** : temporaries in the `if let` scrutinee are dropped at the end of the `if let` arm, not at the end of the containing scope. This fixes drop-order bugs but can break pre-2024 code that depended on the old behaviour. See [[rust-syntax-edition-2024]].
 
-[Source: Rust Book Ch 6.3 — Concise Control Flow with `if let`][iflet] [Source: edition 2024 if-let scope][ed-iflet]
+[Source: Rust Book Ch 6.3, Concise Control Flow with `if let`][iflet] [Source: edition 2024 if-let scope][ed-iflet]
 
 ---
 
@@ -142,12 +142,12 @@ Rules :
 1. ANY combination of `let PAT = expr` and boolean expressions, joined by `&&`.
 2. ALL conditions must evaluate to true (and all `let`-patterns must match) for the body to run.
 3. Bindings from earlier `let`-patterns are in scope in later conditions and in the body.
-4. `||` is NOT allowed across `let` conditions — only `&&`.
-5. NEVER use this on edition 2021 or earlier — it will not compile. Migrate the crate or use nested `if let`.
+4. `||` is NOT allowed across `let` conditions, only `&&`.
+5. NEVER use this on edition 2021 or earlier, it will not compile. Migrate the crate or use nested `if let`.
 
 ALWAYS prefer an `if let` chain over deep nesting when targeting edition 2024.
 
-[Source: Rust 1.88.0 release notes — let chains stabilization][rust188]
+[Source: Rust 1.88.0 release notes, let chains stabilization][rust188]
 
 ---
 
@@ -168,12 +168,12 @@ Rules :
 
 1. The `else` branch MUST **diverge** : `return`, `break`, `continue`, `panic!`, `unreachable!`, `std::process::exit`, or any expression of type `!`.
 2. Falling through the `else` block is a hard compile error.
-3. Bindings from the pattern are in scope **after** the statement, in the surrounding block — unlike `if let`, which scopes them inside the block only.
+3. Bindings from the pattern are in scope **after** the statement, in the surrounding block, unlike `if let`, which scopes them inside the block only.
 4. Use `let else` to flatten the happy path. Replaces `let x = match opt { Some(x) => x, None => return };`.
 
-NEVER write `let Some(x) = opt else { /* nothing */ };` — the compiler rejects it. The `else` must diverge.
+NEVER write `let Some(x) = opt else { /* nothing */ };`, the compiler rejects it. The `else` must diverge.
 
-[Source: Rust 1.65 release notes — let-else][rust165] [Source: Rust Reference — let statements][ref-let]
+[Source: Rust 1.65 release notes, let-else][rust165] [Source: Rust Reference, let statements][ref-let]
 
 ---
 
@@ -191,11 +191,11 @@ Rules :
 1. The loop runs the body each iteration **as long as** the pattern matches.
 2. The loop stops on the first non-match.
 3. The binding is in scope inside the loop body only.
-4. NEVER use `while let` for an iterator when `for` works — `for x in iter` desugars to a `loop` + `match` and handles `Iterator::next` returning `None` correctly without the visual overhead.
+4. NEVER use `while let` for an iterator when `for` works, `for x in iter` desugars to a `loop` + `match` and handles `Iterator::next` returning `None` correctly without the visual overhead.
 
 USE `while let` when the source is not a regular iterator (e.g. `VecDeque::pop_front`, `Receiver::recv` returning a `Result`, repeated `next_if`).
 
-[Source: Rust Book Ch 6.3 — while let][whilelet]
+[Source: Rust Book Ch 6.3, while let][whilelet]
 
 ---
 
@@ -255,7 +255,7 @@ let r = &value;
 let &v = r;     // destructure to get owned i32 (Copy required)
 ```
 
-[Source: Rust Book Ch 18 — Patterns and Matching][book-pat] [Source: Rust Reference — Patterns][ref-pat]
+[Source: Rust Book Ch 18, Patterns and Matching][book-pat] [Source: Rust Reference, Patterns][ref-pat]
 
 ---
 
@@ -268,7 +268,7 @@ let s = String::from("hi");
 match s {
     ref borrowed => println!("{borrowed}"),
 }
-// s is still usable here — no move
+// s is still usable here, no move
 ```
 
 Modern style : ALWAYS prefer to take a reference at the scrutinee instead of using `ref` in arm patterns. Match ergonomics (RFC 2005) handles the rest.
@@ -284,7 +284,7 @@ Use `ref` only when you cannot take a reference at the scrutinee, typically insi
 
 WARNING : Edition 2024 restricts some match-ergonomics combinations with `&` patterns to keep room for future syntax. If you hit a confusing error on a complex destructure, see [[rust-syntax-edition-2024]].
 
-[Source: Rust Reference — identifier patterns][ref-ident]
+[Source: Rust Reference, identifier patterns][ref-ident]
 
 ---
 
@@ -343,7 +343,7 @@ match digit {
     _         => "other",
 }
 
-// Exclusive ranges (Rust 1.80+) — pattern matches 0,1,2,...,9 (NOT 10)
+// Exclusive ranges (Rust 1.80+), pattern matches 0,1,2,...,9 (NOT 10)
 match n {
     0..10 => "single digit",
     _     => "two or more digits",
@@ -364,7 +364,7 @@ match cmd.as_str() {
 
 Strings (`&str`), characters, integers, floats (deprecated in patterns), and `bool` can be literal patterns. ALWAYS bind the wildcard so you can include the value in error output.
 
-[Source: Rust Reference — Patterns][ref-pat] [Source: Rust 1.80 release notes — exclusive ranges in patterns][rust180]
+[Source: Rust Reference, Patterns][ref-pat] [Source: Rust 1.80 release notes, exclusive ranges in patterns][rust180]
 
 ---
 
@@ -372,13 +372,13 @@ Strings (`&str`), characters, integers, floats (deprecated in patterns), and `bo
 
 For the full list (with code examples and fixes) see `references/anti-patterns.md`. Highlights :
 
-- Missing `_` arm on `#[non_exhaustive]` enums from external crates — compile error
-- `let else` body that does not diverge — compile error
-- Using nested `if let { if let { ... } }` on edition 2024 instead of a chain — readability regression
-- `match value { ref x => ... }` instead of `match &value { x => ... }` — works but reads awkwardly
-- Or-pattern arms that bind variables of different types (`Some(n) | Ok(n)` where `n` has two unrelated types) — E0409
-- Omitting `..` when destructuring a struct with extra fields — E0027
-- Relying on guard exhaustiveness — the compiler does not see through guards
+- Missing `_` arm on `#[non_exhaustive]` enums from external crates, compile error
+- `let else` body that does not diverge, compile error
+- Using nested `if let { if let { ... } }` on edition 2024 instead of a chain, readability regression
+- `match value { ref x => ... }` instead of `match &value { x => ... }`, works but reads awkwardly
+- Or-pattern arms that bind variables of different types (`Some(n) | Ok(n)` where `n` has two unrelated types), E0409
+- Omitting `..` when destructuring a struct with extra fields, E0027
+- Relying on guard exhaustiveness, the compiler does not see through guards
 - Forgetting that `if let` chains need edition 2024 AND Rust 1.88+
 
 ---

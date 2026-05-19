@@ -295,7 +295,7 @@ rustc 1.85.0 (4d91de4e4 2025-02-17)   # the project's pinned version
 ## 7. Async closures (1.85+)
 
 ```rust
-// Rust 1.85+, edition 2024 (or 2021/2018/2015 — feature is not edition-gated)
+// Rust 1.85+, edition 2024 (or 2021/2018/2015, feature is not edition-gated)
 async fn run_each<F, Fut>(items: Vec<String>, mut f: F)
 where
     F: AsyncFnMut(String) -> (),

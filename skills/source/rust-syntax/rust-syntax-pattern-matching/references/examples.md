@@ -25,7 +25,7 @@ fn describe(c: &Connection) -> String {
 }
 ```
 
-The compiler verifies every variant is handled. Adding a new variant to `Connection` later forces this function to be updated — exactly the design goal of `match`.
+The compiler verifies every variant is handled. Adding a new variant to `Connection` later forces this function to be updated, exactly the design goal of `match`.
 
 ---
 
@@ -170,7 +170,7 @@ fn handle_messages(rx: Receiver<Msg>) {
 }
 ```
 
-`VecDeque::pop_front` and `Receiver::recv` are not `Iterator`s — `while let` is the natural shape.
+`VecDeque::pop_front` and `Receiver::recv` are not `Iterator`s, `while let` is the natural shape.
 
 ---
 
@@ -186,7 +186,7 @@ fn report(p: &Player) {
 }
 ```
 
-Match ergonomics inserts `&` references automatically — `id`, `x`, and `y` are `&u64`, `&f64`, `&f64` respectively, with no explicit `ref` needed.
+Match ergonomics inserts `&` references automatically, `id`, `x`, and `y` are `&u64`, `&f64`, `&f64` respectively, with no explicit `ref` needed.
 
 ---
 

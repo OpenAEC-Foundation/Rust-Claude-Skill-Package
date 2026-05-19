@@ -97,7 +97,7 @@ fn main() {
 
 ### Why it fails
 
-`u32` has 2^32 valid bit patterns — no niche. The compiler must add a discriminant byte to encode `None`, and with alignment padding the total grows to 8 bytes (4 for u32 + 1 discriminant + 3 padding). `Option<u32>` is twice the size of `u32`.
+`u32` has 2^32 valid bit patterns, no niche. The compiler must add a discriminant byte to encode `None`, and with alignment padding the total grows to 8 bytes (4 for u32 + 1 discriminant + 3 padding). `Option<u32>` is twice the size of `u32`.
 
 ### Fix
 
@@ -132,7 +132,7 @@ fetch_post(uid.0);  // Compiles, but you just passed a USER ID to fetch_post !
 
 ### Why it fails
 
-Rust is strictly nominally typed. `UserId` and `u64` are distinct types even though `UserId` is a one-field newtype. This is a feature, not a bug — but developers coming from TypeScript or Go (structural typing) often try `as` casts or `.0` extraction to "make it work", defeating the safety. The bug at the bottom (`fetch_post(uid.0)`) compiles but is semantically wrong : a user ID passed to a function expecting a post ID.
+Rust is strictly nominally typed. `UserId` and `u64` are distinct types even though `UserId` is a one-field newtype. This is a feature, not a bug, but developers coming from TypeScript or Go (structural typing) often try `as` casts or `.0` extraction to "make it work", defeating the safety. The bug at the bottom (`fetch_post(uid.0)`) compiles but is semantically wrong : a user ID passed to a function expecting a post ID.
 
 ### Fix
 
