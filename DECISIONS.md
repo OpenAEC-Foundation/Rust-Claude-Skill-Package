@@ -115,6 +115,24 @@ Numbered decisions (D-XXX) with rationale. Immutable once recorded — new decis
 
 ---
 
+## D-013: In-Process Agent Dispatch instead of tmux-orchestration
+
+- **Date**: 2026-05-19
+- **Decision**: Phase 5 executes via in-process Agent tool calls (3-parallel per batch, opus model), not via tmux-orchestration worker sessions.
+- **Rationale**: Pre-flight check showed tmux + tmo installed but no worker REPLs running and no `state/` directory initialized. Spawning detached `claude` REPLs in background tmux without a TTY is fragile. The Agent tool provides equivalent guarantees: 3 parallel skill-creations per batch, fresh subagent context per skill (eliminates L-007 context overflow risk that motivated D-011 worker respawn), and quality-gate validation by main session. This is the proven path in ERPNext (28 skills) and Tauri 2 (27 skills) packages.
+- **Consequence**: D-011 worker respawn is moot (each Agent call is already a fresh subagent context). Per-batch loop: 3 parallel Agent calls in single message, validation after, commit batch.
+
+---
+
+## D-014: Phase 4 Topic-Research Skipped (Docker L-001 Pattern)
+
+- **Date**: 2026-05-19
+- **Decision**: Skip per-skill Phase 4 topic-research. Worker Agents read vooronderzoek-rust.md directly, augmented with WebFetch against SOURCES.md as needed.
+- **Rationale**: Docker L-001 skip-criteria: when vooronderzoek covers >40 doc-pages well-supported, dedicated topic-research adds marginal value. vooronderzoek-rust.md is 7587 words / 20 sections / 50+ WebFetch-verified sources, with every major topic given 300+ words. Doubling agent count for marginal depth gains is not justified.
+- **Consequence**: Skill-creation agents receive masterplan-prompt + vooronderzoek-rust.md section references + SOURCES.md URLs. Agents WebFetch any specific API surface they need beyond what vooronderzoek captured.
+
+---
+
 ## D-012: Phase 5 Stop After Completion
 
 - **Date**: 2026-05-19
