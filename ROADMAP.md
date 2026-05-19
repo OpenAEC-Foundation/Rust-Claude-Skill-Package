@@ -6,31 +6,30 @@
 |-------|------------|--------|----------|
 | Phase 1 | Raw Masterplan | Done | 100% |
 | Phase 2 | Deep Research (Vooronderzoek) | Done | 100% |
-| Phase 3 | Masterplan Refinement | Done : awaiting user-checkpoint | 100% |
-| Phase 4 | Topic-Specific Research | Blocked on user-go | 0% |
-| Phase 5 | Skill Creation (15 batches, 44 skills) | Blocked on user-go | 0% |
-| Phase 6 | Validation | Blocked on user-go after Phase 5 | 0% |
-| Phase 7 | Publication | Blocked on user-go after Phase 6 | 0% |
+| Phase 3 | Masterplan Refinement | Done | 100% |
+| Phase 4 | Topic-Specific Research | Skipped (D-014, Docker L-001) | 100% |
+| Phase 5 | Skill Creation (15 batches, 44 skills) | Done : all validators green | 100% |
+| Phase 6 | Validation | Blocked on user-go | 0% |
+| Phase 7 | Publication | Blocked on user-go | 0% |
 
-**Overall Progress**: 30% (Phase 1-3 complete, 44 skills planned, awaiting user approval before Phase 4+5)
+**Overall Progress**: 71% (Phase 1-5 complete, 44 skills created + validated, awaiting user-go for Phase 6/7)
 
 ## Next Steps
 
-1. Phase 2 : dispatch opus research-agent for `docs/research/vooronderzoek-rust.md` (min 2000 woorden, WebFetch all primary sources in SOURCES.md, Last-Verified-2026-05-19)
-2. Phase 3 : refine masterplan with Refinement Decisions table, Execution Plan batches, complete agent-prompts per skill. User-checkpoint before Phase 4/5.
-3. Phase 4+5 : interleaved via tmux-orchestration with 3 skill-builder workers. Per batch : topic-research (opus, in-process) → bundle to workers → quality-gate loop → validate scripts → commit.
-4. STOP after Phase 5 done + verify. Wait for user-go on Phase 6/7.
+1. STOP point reached per D-012. All 44 skills created, committed, and passing the 5 template validators (frontmatter, line-count, structure, language, emdash).
+2. Awaiting user-go for Phase 6 (validation suite + compliance audit + functional sample-test) and Phase 7 (INDEX, README, banner, GitHub release).
+3. No git push performed : all work is local commits on `main` for user review.
 
 ## Skill Summary
 
 | Category | Raw | Refined | Created | Validated |
 |----------|-----|---------|---------|-----------|
-| core/ | 7 | 6 | 0 | 0 |
-| syntax/ | 16 | 15 | 0 | 0 |
-| impl/ | 13 | 13 | 0 | 0 |
-| errors/ | 7 | 7 | 0 | 0 |
-| agents/ | 4 | 3 | 0 | 0 |
-| **Total** | **47** | **44** | **0** | **0** |
+| core/ | 7 | 6 | 6 | 6 |
+| syntax/ | 16 | 15 | 15 | 15 |
+| impl/ | 13 | 13 | 13 | 13 |
+| errors/ | 7 | 7 | 7 | 7 |
+| agents/ | 4 | 3 | 3 | 3 |
+| **Total** | **47** | **44** | **44** | **44** |
 
 Refinement actions (D-010 a-k) : 4 mergers + 1 ADD + 7 ENHANCE + granularity preservation per NDST 21.
 
@@ -59,6 +58,19 @@ Refinement actions (D-010 a-k) : 4 mergers + 1 ADD + 7 ENHANCE + granularity pre
 - Refinement actions D-010 a-k : 4 mergers + 1 ADD + 7 ENHANCE
 - 44 refined skills mapped naar 15 batches met dependency chain core to syntax to impl to errors to agents
 - Per-skill agent prompts geschreven (file-scope, research refs, scope bullets, enhancement points, shared quality rules)
-- Workers respawnen tussen batches (D-011) tegen context-overflow (L-007)
-- Phase 5 stopt na completion zonder Phase 6+7 (D-012)
-- Awaiting user-checkpoint voor Phase 4+5 dispatch
+- User-checkpoint akkoord ontvangen
+
+### Phase 4 + 5 : Skill Creation (2026-05-19 / 2026-05-20)
+
+- D-013 : in-process Agent dispatch in plaats van tmux-orchestration (geen worker-REPLs actief; Agent-subagents geven fresh context per skill, elimineert L-007 overflow-risico)
+- D-014 : Phase 4 topic-research geskipt per Docker L-001 (vooronderzoek-rust.md 7587 woorden dekt elk skill-onderwerp diep genoeg)
+- 15 batches van 3 (B15 van 2) opus skill-builder agents, dependency-volgorde core to syntax to impl to errors to agents
+- Token-limiet geraakt na B12 : 2 workers (errors-borrow-checker, errors-lifetimes) schreven alle files maar konden niet committen ; na limiet-reset gesalvaged en gecommit
+- Alle 44 skills : SKILL.md onder 500 regels, 3 reference files (methods/examples/anti-patterns) elk, YAML folded-scalar frontmatter, English-only deterministisch, edition 2024 idioms
+- Post-verify sweep : em-dashes uit 9 body-files verwijderd, 1 frontmatter-opener gecorrigeerd
+- Alle 5 template-validators groen : validate-frontmatter, validate-line-count, validate-structure, validate-language, validate-emdash
+- 48 commits totaal (Phase 1-3 + 44 skill-commits + verify-fixes), geen push : lokaal voor user-review
+
+### STOP : Phase 5 compleet (2026-05-20)
+
+Per D-012 wachten op user-go voor Phase 6 (validation-suite + compliance-audit + functional sample-test) en Phase 7 (INDEX, README, social-preview banner, GitHub release).
