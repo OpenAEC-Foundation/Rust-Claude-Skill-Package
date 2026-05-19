@@ -2,6 +2,8 @@
 
 ## Current Status
 
+**Status: COMPLETE : v1.0.0 published**
+
 | Phase | Description | Status | Progress |
 |-------|------------|--------|----------|
 | Phase 1 | Raw Masterplan | Done | 100% |
@@ -9,16 +11,14 @@
 | Phase 3 | Masterplan Refinement | Done | 100% |
 | Phase 4 | Topic-Specific Research | Skipped (D-014, Docker L-001) | 100% |
 | Phase 5 | Skill Creation (15 batches, 44 skills) | Done : all validators green | 100% |
-| Phase 6 | Validation | Blocked on user-go | 0% |
-| Phase 7 | Publication | Blocked on user-go | 0% |
+| Phase 6 | Validation | Done : compliance 100%, functional-test PASS | 100% |
+| Phase 7 | Publication | Done : v1.0.0 released | 100% |
 
-**Overall Progress**: 71% (Phase 1-5 complete, 44 skills created + validated, awaiting user-go for Phase 6/7)
+**Overall Progress**: 100% : v1.0.0 published with 44 skills.
 
 ## Next Steps
 
-1. STOP point reached per D-012. All 44 skills created, committed, and passing the 5 template validators (frontmatter, line-count, structure, language, emdash).
-2. Awaiting user-go for Phase 6 (validation suite + compliance audit + functional sample-test) and Phase 7 (INDEX, README, banner, GitHub release).
-3. No git push performed : all work is local commits on `main` for user review.
+None. v1.0.0 is published. Possible follow-up work : v1.1.x feedback round after usage, Cross-Tech-AEC integration, additional ecosystem-crate skills.
 
 ## Skill Summary
 

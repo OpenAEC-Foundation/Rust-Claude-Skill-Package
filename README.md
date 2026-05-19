@@ -1,45 +1,53 @@
 # Rust : Claude Skill Package
 
 <p align="center">
-  <img src="docs/social-preview.png" alt="0 Deterministic Skills for Rust" width="100%">
+  <img src="docs/social-preview.png" alt="44 Deterministic Skills for Rust" width="100%">
 </p>
 
 ![Claude Code Ready](https://img.shields.io/badge/Claude_Code-Ready-blue?style=flat-square)
-![Rust](https://img.shields.io/badge/Rust-1.85+,edition-2024-0A66C2?style=flat-square)
-![Skills](https://img.shields.io/badge/Skills-0-green?style=flat-square)
+![Rust](https://img.shields.io/badge/Rust-1.85+_edition_2024-0A66C2?style=flat-square)
+![Skills](https://img.shields.io/badge/Skills-44-green?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
 ![Agent Skills](https://img.shields.io/badge/agent--skills-compatible-purple?style=flat-square)
 
-**0 deterministic Claude AI skills for Rust. Deterministic Claude skills for Rust : ownership, borrowing, lifetimes, async, traits, macros, cargo, error handling. Companion to Tauri-2 and openaec-reports-rs**
+**44 deterministic Claude skills for Rust 1.85+, edition 2024 : ownership, borrowing, lifetimes, traits, generics, async, macros, unsafe, cargo, error handling, and more. Companion to the Tauri-2 skill package.**
 
 Built on the [Agent Skills](https://agentskills.org) open standard. Discoverable via npm-agentskills manifest and OpenAI Codex skill discovery.
 
 ## Why This Exists
 
-Without skills, Claude lacks deterministic guidance for Rust patterns:
+Without skills, Claude reaches for `.clone()` to silence the borrow checker instead of restructuring:
 
-```{{LANGUAGE}}
-// Wrong : {{WRONG_PATTERN_DESCRIPTION}}
-{{WRONG_CODE_EXAMPLE}}
+```rust
+// Wrong : clone to dodge a move error, paying an allocation on every call
+fn process(data: Vec<String>) -> usize {
+    let copy = data.clone();
+    analyze(data);
+    copy.len()
+}
 ```
 
-With this skill package, Claude produces correct patterns:
+With this skill package, Claude reads the length before the move and keeps zero-cost ownership:
 
-```{{LANGUAGE}}
-// Correct : {{CORRECT_PATTERN_DESCRIPTION}}
-{{CORRECT_CODE_EXAMPLE}}
+```rust
+// Correct : take what you need before transferring ownership
+fn process(data: Vec<String>) -> usize {
+    let len = data.len();
+    analyze(data);
+    len
+}
 ```
 
 ## What's Inside
 
 | Category | Count | Purpose |
 |----------|:-----:|---------|
-| **core/** | 0 | Architecture, cross-cutting concerns |
-| **syntax/** | 0 | API syntax, code patterns, signatures |
-| **impl/** | 0 | Step-by-step development workflows |
-| **errors/** | 0 | Error handling, debugging, anti-patterns |
-| **agents/** | 0 | Validation, code generation, orchestration |
-| **Total** | **0** | |
+| **core/** | 6 | Architecture, runtime model, cross-cutting concerns |
+| **syntax/** | 15 | Language mechanics, API syntax, code patterns |
+| **impl/** | 13 | Step-by-step development workflows |
+| **errors/** | 7 | Error codes, debugging, recovery recipes |
+| **agents/** | 3 | Routing, code review, compile-error iteration |
+| **Total** | **44** | |
 
 See [INDEX.md](INDEX.md) for the complete skill catalog with descriptions and dependency graph.
 

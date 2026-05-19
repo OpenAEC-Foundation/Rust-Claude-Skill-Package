@@ -10,7 +10,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    background: {{BG_COLOR}};
+    background: #14110F;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -20,7 +20,7 @@
   .banner {
     width: 1280px;
     height: 640px;
-    background: {{BG_COLOR}};
+    background: #14110F;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -33,7 +33,7 @@
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, {{BRAND_PRIMARY}} 0%, {{BRAND_SECONDARY}} 50%, {{BRAND_ACCENT}} 100%);
+    background: linear-gradient(90deg, #CE412B 0%, #DEA584 50%, #F74C00 100%);
   }
 
   /* Subtle blueprint grid */
@@ -73,7 +73,7 @@
     font-family: 'Space Grotesk', system-ui, sans-serif;
     font-size: 26px;
     font-weight: 700;
-    color: {{BRAND_PRIMARY}};
+    color: #CE412B;
     letter-spacing: 4px;
     text-transform: uppercase;
     margin-bottom: 22px;
@@ -106,9 +106,9 @@
     border: 2px solid;
   }
 
-  .badge-1 { border-color: {{BRAND_PRIMARY}};   color: {{BRAND_PRIMARY}}; }
-  .badge-2 { border-color: {{BRAND_SECONDARY}}; color: {{BRAND_SECONDARY}}; }
-  .badge-3 { border-color: {{BRAND_ACCENT}};    color: {{BRAND_ACCENT}}; }
+  .badge-1 { border-color: #CE412B;   color: #CE412B; }
+  .badge-2 { border-color: #DEA584; color: #DEA584; }
+  .badge-3 { border-color: #F74C00;    color: #F74C00; }
 
   .versions {
     font-family: 'JetBrains Mono', monospace;
@@ -181,16 +181,16 @@
   }
 
   .comment  { color: #A1A1AA; }
-  .keyword  { color: {{BRAND_PRIMARY}}; }
-  .function { color: {{BRAND_SECONDARY}}; }
+  .keyword  { color: #CE412B; }
+  .function { color: #DEA584; }
   .string   { color: #34D399; }
-  .operator { color: {{BRAND_ACCENT}}; }
+  .operator { color: #F74C00; }
   .type     { color: #3178C6; }
   .cursor {
     display: inline-block;
     width: 8px;
     height: 17px;
-    background: {{BRAND_PRIMARY}};
+    background: #CE412B;
     vertical-align: text-bottom;
   }
 
@@ -211,7 +211,7 @@
   }
 
   .foundation-name .open { color: #FAFAF9; }
-  .foundation-name .aec  { color: {{BRAND_PRIMARY}}; }
+  .foundation-name .aec  { color: #CE412B; }
 
   .foundation-sub {
     font-family: 'Inter', system-ui, sans-serif;
@@ -228,18 +228,18 @@
 
     <!-- Left: text content -->
     <div class="left">
-      <div class="number">0</div>
+      <div class="number">44</div>
       <div class="title">Deterministic Skills</div>
-      <div class="subtitle">for {{TECH_TAGLINE}}</div>
+      <div class="subtitle">for Rust 1.85+ and edition 2024</div>
 
       <div class="badges">
-        <div class="badge badge-1">{{BADGE_1}}</div>
-        <div class="badge badge-2">{{BADGE_2}}</div>
-        <div class="badge badge-3">{{BADGE_3}}</div>
+        <div class="badge badge-1">Rust 1.85+</div>
+        <div class="badge badge-2">Edition 2024</div>
+        <div class="badge badge-3">44 Skills</div>
       </div>
 
       <div class="versions">
-        {{VERSION_LINE}}
+        <span>ownership</span><span class="sep">│</span><span>traits</span><span class="sep">│</span><span>async</span><span class="sep">│</span><span>macros</span><span class="sep">│</span><span>unsafe</span><span class="sep">│</span><span>cargo</span>
       </div>
     </div>
 
@@ -250,10 +250,15 @@
           <div class="dot dot-red"></div>
           <div class="dot dot-yellow"></div>
           <div class="dot dot-green"></div>
-          <span class="code-filename">{{CODE_FILENAME}}</span>
+          <span class="code-filename">lib.rs</span>
         </div>
         <div class="code-body">
-          {{CODE_BODY}}
+<span class="comment">// borrow before the move, zero-cost</span><br>
+<span class="keyword">pub fn</span> <span class="function">parse</span>(src: &amp;<span class="type">str</span>) <span class="operator">-&gt;</span> <span class="type">Result</span>&lt;<span class="type">Config</span>&gt; {<br>
+&nbsp;&nbsp;<span class="keyword">let</span> trimmed <span class="operator">=</span> src.<span class="function">trim</span>();<br>
+&nbsp;&nbsp;<span class="keyword">let</span> value <span class="operator">=</span> trimmed.<span class="function">parse</span>()<span class="operator">?</span>;<br>
+&nbsp;&nbsp;<span class="type">Ok</span>(<span class="type">Config</span> { value })<br>
+}<br>
           <span class="cursor"></span>
         </div>
       </div>
@@ -271,17 +276,17 @@
 <!--
 TEMPLATE VARIABLES:
 ==================
-{{BG_COLOR}}         — Background color (e.g., #1A1A2E, #2A2A32)
-{{BRAND_PRIMARY}}    — Primary brand color (e.g., #61DAFB for React, #FFC131 for Tauri)
-{{BRAND_SECONDARY}}  — Secondary color (e.g., #3178C6 for TypeScript)
-{{BRAND_ACCENT}}     — Accent color (e.g., #A855F7 for purple)
+#14110F         — Background color (e.g., #1A1A2E, #2A2A32)
+#CE412B    — Primary brand color (e.g., #61DAFB for React, #FFC131 for Tauri)
+#DEA584  — Secondary color (e.g., #3178C6 for TypeScript)
+#F74C00     — Accent color (e.g., #A855F7 for purple)
 0      — Number of skills (e.g., 24, 27)
-{{TECH_TAGLINE}}     — Short tagline (e.g., "expert-level React 18 & 19 development")
-{{BADGE_1}}          — First badge text (e.g., "React 18 + 19")
-{{BADGE_2}}          — Second badge text (e.g., "TypeScript")
-{{BADGE_3}}          — Third badge text (e.g., "18 Hooks")
+Rust 1.85+ and edition 2024     — Short tagline (e.g., "expert-level React 18 & 19 development")
+Rust 1.85+          — First badge text (e.g., "React 18 + 19")
+Edition 2024          — Second badge text (e.g., "TypeScript")
+44 Skills          — Third badge text (e.g., "18 Hooks")
 {{VERSION_LINE}}     — Version info with HTML separators using <span class="sep">│</span>
-{{CODE_FILENAME}}    — Filename in code window titlebar (e.g., "App.tsx", "lib.rs")
+lib.rs    — Filename in code window titlebar (e.g., "App.tsx", "lib.rs")
 {{CODE_BODY}}        — HTML-formatted code snippet using span classes: .comment, .keyword, .function, .string, .operator, .type
 
 BRAND COLOR REFERENCE:
