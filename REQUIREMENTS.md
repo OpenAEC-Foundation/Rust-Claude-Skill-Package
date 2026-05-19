@@ -25,7 +25,7 @@ Define what the skill package must achieve and establish quality criteria for al
 - Anti-patterns documented with "WHY this fails" explanations
 
 ### Quality Guarantees
-- Every code example compiles/runs against Rust {{TECH_VERSIONS}}
+- Every code example compiles/runs against Rust 1.85+, edition 2024
 - All API references verified against official docs (SOURCES.md)
 - Decision trees for common architectural choices
 - Cross-references between related skills
