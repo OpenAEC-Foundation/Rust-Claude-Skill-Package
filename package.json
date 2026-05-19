@@ -1,7 +1,7 @@
 {
   "name": "@openaec/rust-claude-skill-package",
   "version": "1.0.0",
-  "description": "0 deterministic Claude AI skills for Rust 1.85+,edition-2024",
+  "description": "44 deterministic Claude AI skills for Rust 1.85+ edition 2024",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -18,6 +18,183 @@
     "openaec"
   ],
   "agents": {
-    "skills": []
+    "skills": [
+      {
+        "name": "rust-agents-code-reviewer",
+        "path": "./skills/source/rust-agents/rust-agents-code-reviewer"
+      },
+      {
+        "name": "rust-agents-compile-fix",
+        "path": "./skills/source/rust-agents/rust-agents-compile-fix"
+      },
+      {
+        "name": "rust-agents-orchestrator",
+        "path": "./skills/source/rust-agents/rust-agents-orchestrator"
+      },
+      {
+        "name": "rust-core-async-runtime",
+        "path": "./skills/source/rust-core/rust-core-async-runtime"
+      },
+      {
+        "name": "rust-core-language-versions",
+        "path": "./skills/source/rust-core/rust-core-language-versions"
+      },
+      {
+        "name": "rust-core-memory-model",
+        "path": "./skills/source/rust-core/rust-core-memory-model"
+      },
+      {
+        "name": "rust-core-stdlib-overview",
+        "path": "./skills/source/rust-core/rust-core-stdlib-overview"
+      },
+      {
+        "name": "rust-core-toolchain",
+        "path": "./skills/source/rust-core/rust-core-toolchain"
+      },
+      {
+        "name": "rust-core-type-system",
+        "path": "./skills/source/rust-core/rust-core-type-system"
+      },
+      {
+        "name": "rust-errors-async",
+        "path": "./skills/source/rust-errors/rust-errors-async"
+      },
+      {
+        "name": "rust-errors-borrow-checker",
+        "path": "./skills/source/rust-errors/rust-errors-borrow-checker"
+      },
+      {
+        "name": "rust-errors-build-link",
+        "path": "./skills/source/rust-errors/rust-errors-build-link"
+      },
+      {
+        "name": "rust-errors-lifetimes",
+        "path": "./skills/source/rust-errors/rust-errors-lifetimes"
+      },
+      {
+        "name": "rust-errors-runtime",
+        "path": "./skills/source/rust-errors/rust-errors-runtime"
+      },
+      {
+        "name": "rust-errors-thiserror-anyhow",
+        "path": "./skills/source/rust-errors/rust-errors-thiserror-anyhow"
+      },
+      {
+        "name": "rust-errors-trait-bounds",
+        "path": "./skills/source/rust-errors/rust-errors-trait-bounds"
+      },
+      {
+        "name": "rust-impl-async-tokio",
+        "path": "./skills/source/rust-impl/rust-impl-async-tokio"
+      },
+      {
+        "name": "rust-impl-build-scripts",
+        "path": "./skills/source/rust-impl/rust-impl-build-scripts"
+      },
+      {
+        "name": "rust-impl-cargo-project",
+        "path": "./skills/source/rust-impl/rust-impl-cargo-project"
+      },
+      {
+        "name": "rust-impl-channels",
+        "path": "./skills/source/rust-impl/rust-impl-channels"
+      },
+      {
+        "name": "rust-impl-clap-cli",
+        "path": "./skills/source/rust-impl/rust-impl-clap-cli"
+      },
+      {
+        "name": "rust-impl-concurrency",
+        "path": "./skills/source/rust-impl/rust-impl-concurrency"
+      },
+      {
+        "name": "rust-impl-cross-compile",
+        "path": "./skills/source/rust-impl/rust-impl-cross-compile"
+      },
+      {
+        "name": "rust-impl-error-handling",
+        "path": "./skills/source/rust-impl/rust-impl-error-handling"
+      },
+      {
+        "name": "rust-impl-ffi-bindgen",
+        "path": "./skills/source/rust-impl/rust-impl-ffi-bindgen"
+      },
+      {
+        "name": "rust-impl-no-std",
+        "path": "./skills/source/rust-impl/rust-impl-no-std"
+      },
+      {
+        "name": "rust-impl-serde",
+        "path": "./skills/source/rust-impl/rust-impl-serde"
+      },
+      {
+        "name": "rust-impl-testing",
+        "path": "./skills/source/rust-impl/rust-impl-testing"
+      },
+      {
+        "name": "rust-impl-workspaces",
+        "path": "./skills/source/rust-impl/rust-impl-workspaces"
+      },
+      {
+        "name": "rust-syntax-async-await",
+        "path": "./skills/source/rust-syntax/rust-syntax-async-await"
+      },
+      {
+        "name": "rust-syntax-borrowing",
+        "path": "./skills/source/rust-syntax/rust-syntax-borrowing"
+      },
+      {
+        "name": "rust-syntax-edition-2024",
+        "path": "./skills/source/rust-syntax/rust-syntax-edition-2024"
+      },
+      {
+        "name": "rust-syntax-gats",
+        "path": "./skills/source/rust-syntax/rust-syntax-gats"
+      },
+      {
+        "name": "rust-syntax-generics",
+        "path": "./skills/source/rust-syntax/rust-syntax-generics"
+      },
+      {
+        "name": "rust-syntax-iterators-closures",
+        "path": "./skills/source/rust-syntax/rust-syntax-iterators-closures"
+      },
+      {
+        "name": "rust-syntax-lifetimes",
+        "path": "./skills/source/rust-syntax/rust-syntax-lifetimes"
+      },
+      {
+        "name": "rust-syntax-macros-declarative",
+        "path": "./skills/source/rust-syntax/rust-syntax-macros-declarative"
+      },
+      {
+        "name": "rust-syntax-macros-procedural",
+        "path": "./skills/source/rust-syntax/rust-syntax-macros-procedural"
+      },
+      {
+        "name": "rust-syntax-ownership",
+        "path": "./skills/source/rust-syntax/rust-syntax-ownership"
+      },
+      {
+        "name": "rust-syntax-pattern-matching",
+        "path": "./skills/source/rust-syntax/rust-syntax-pattern-matching"
+      },
+      {
+        "name": "rust-syntax-smart-pointers",
+        "path": "./skills/source/rust-syntax/rust-syntax-smart-pointers"
+      },
+      {
+        "name": "rust-syntax-trait-objects",
+        "path": "./skills/source/rust-syntax/rust-syntax-trait-objects"
+      },
+      {
+        "name": "rust-syntax-traits",
+        "path": "./skills/source/rust-syntax/rust-syntax-traits"
+      },
+      {
+        "name": "rust-syntax-unsafe",
+        "path": "./skills/source/rust-syntax/rust-syntax-unsafe"
+      }
+    ]
   }
 }
